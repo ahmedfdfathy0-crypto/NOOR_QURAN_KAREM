@@ -1,0 +1,25 @@
+export const project = {
+  name: "نور – NOOR",
+  stack: "Expo Router / React Native / TypeScript",
+  freeForever: true,
+  ads: false,
+  subscriptions: false,
+  payments: false,
+  storage: "محلي على الجهاز عبر AsyncStorage",
+  sourcePolicy: "لا يُعرض محتوى ديني بلا مصدر واضح، ولا تُخترع آيات أو أحاديث أو أدعية.",
+  sources: [
+    { name: "Al Quran Cloud API", url: "https://alquran.cloud/api" },
+    { name: "Aladhan Prayer Times API", url: "https://aladhan.com/prayer-times-api" },
+    { name: "Quran.com", url: "https://quran.com/" },
+    { name: "Tanzil Project", url: "https://tanzil.net/docs/" },
+    { name: "Sunnah.com", url: "https://sunnah.com/" },
+    { name: "الدرر السنية", url: "https://dorar.net/" },
+  ],
+  limitations: [
+    "المصحف الكامل والبحث والتلاوة تُجلب من Al Quran Cloud عند توفر الاتصال، بينما fallback دون اتصال محدود ومعلن بوضوح.",
+    "التفسير الكامل لا يُخزّن داخل التطبيق؛ يفتح Quran.com كمصدر خارجي موثوق بدل اختلاق شرح محلي.",
+    "أسماء الله الحسنى المعروضة مجموعة مختارة بمراجع وليست قائمة شرح مكتملة.",
+    "الإشعارات اليومية تعمل على Android/iOS بعد الإذن؛ دعم إشعارات الويب غير متاح.",
+    "لا يقدم التطبيق تشخيصًا طبيًا أو فتوى شخصية.",
+  ],
+} as const;
