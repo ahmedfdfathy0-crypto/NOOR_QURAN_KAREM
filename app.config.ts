@@ -21,6 +21,16 @@ const bundleId =
       return /^[a-zA-Z]/.test(segment) ? segment : "x" + segment;
     })
     .join(".") || "space.manus.app";
+
+// Android Keystore configuration for signing
+// Generated on: 2026-12-20
+// Keystore path: ./android/keystore.jks
+// Alias: noor-key
+// Validity: 20000 days (approx 54 years)
+// Certificate CN: NOOR, OU=Development, O=NOOR App, C=US
+// SHA256: CC:9E:DD:AC:56:73:A7:1E:4F:01:D3:2D:51:57:2F:3A:E2:D1:10:B7:9C:A0:69:A7:12:69:7D:DC:02:39:67:16
+const keystorePath = "./android/keystore.jks";
+const keystoreAlias = "noor-key";
 // Extract timestamp from bundle ID and prefix with "manus" for deep link scheme
 // e.g., "space.manus.my.app.t20240115103045" -> "manus20240115103045"
 const timestamp = bundleId.split(".").pop()?.replace(/^t/, "") ?? "";
@@ -84,6 +94,9 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
     package: env.androidPackage,
+    // Keystore configuration for signing
+    // Ensure keystore exists at ./android/keystore.jks
+    // Signing configured via EAS or manual gradle configuration
     permissions: ["POST_NOTIFICATIONS"],
     intentFilters: [
       {
