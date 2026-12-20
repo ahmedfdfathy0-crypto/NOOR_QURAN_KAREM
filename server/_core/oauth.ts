@@ -1,4 +1,4 @@
-import { ONE_YEAR_MS } from "../../shared/const.js";
+import { ONE_YEAR_MS } from "../../shared/shared/const.ts";
 import type { Express, Request, Response } from "express";
 import { getUserByOpenId, upsertUser } from "../db";
 import {

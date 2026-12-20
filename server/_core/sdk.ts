@@ -1,5 +1,5 @@
-import { AXIOS_TIMEOUT_MS, ONE_YEAR_MS } from "../../shared/const.js";
-import { ForbiddenError } from "../../shared/_core/errors.js";
+import { AXIOS_TIMEOUT_MS, ONE_YEAR_MS } from "../../shared/shared/const.ts";
+import { ForbiddenError } from "../../shared/shared/_core/errors.ts";
 import axios, { type AxiosInstance } from "axios";
 import type { Request } from "express";
 import { SignJWT, jwtVerify } from "jose";

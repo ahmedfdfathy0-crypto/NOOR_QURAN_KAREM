@@ -16,7 +16,7 @@ import {
 import {
   LEGACY_COOKIE_NAME,
   SESSION_COOKIE_SUFFIX,
-} from "../shared/const";
+} from "../shared/shared/const.ts";
 
 let server: Server | null = null;
 
