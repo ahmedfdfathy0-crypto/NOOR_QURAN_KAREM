@@ -16,6 +16,7 @@ const keys = {
   tasbeehSettings: "noor.tasbeehSettings",
   tasbeehStats: "noor.tasbeehStats",
   customAdhkar: "noor.customAdhkar",
+  bismillah: "noor.bismillah",
 } as const;
 
 export type AudioSettings = { rate: number; repeat: "none" | "track"; sleepMinutes: number | null; lastReader?: string; lastReference?: string; lastPosition?: number };
@@ -63,6 +64,8 @@ export const noorStorage = {
   setQuranReader: (value: string) => write(keys.quranReader, value),
   getAudioSettings: () => read<AudioSettings>(keys.audioSettings, { rate: 1, repeat: "none", sleepMinutes: null }),
   setAudioSettings: (value: AudioSettings) => write(keys.audioSettings, value),
+  getBismillahEnabled: () => read<boolean>(keys.bismillah, false),
+  setBismillahEnabled: (value: boolean) => write(keys.bismillah, value),
   getTasbeehStats: async () => {
     const stored = await read<TasbeehStats>(keys.tasbeehStats, { date: todayKey(), count: 0, history: {} });
     if (stored.date === todayKey()) return stored;
